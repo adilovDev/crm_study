@@ -1,0 +1,21 @@
+import { Module } from "@nestjs/common";
+import { ConfigModule } from "@nestjs/config";
+import { PrismaModule } from "./core/database/prisma.module";
+import { SeederModule } from "./core/seed/seeder.module";
+import { CentersModule } from './modules/centers/centers.module';
+import { BranchesModule } from './modules/branches/branches.module';
+import { CreatorsModule } from './modules/creators/creators.module';
+
+@Module({
+  imports: [
+    ConfigModule.forRoot({
+      isGlobal: true,
+    }),
+    PrismaModule,
+    SeederModule,
+    CentersModule,
+    BranchesModule,
+    CreatorsModule,
+  ],
+})
+export class AppModule {}
